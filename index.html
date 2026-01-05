@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Explorer - Search & Discover Movies</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-film"></i> Movie Explorer</h1>
+            <p class="subtitle">Search and discover your favorite movies</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search for a movie..." 
+                    class="search-input"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy" class="filter-select">
+                        <option value="">None</option>
+                        <option value="year-desc">Year (Newest First)</option>
+                        <option value="year-asc">Year (Oldest First)</option>
+                        <option value="rating-desc">Rating (High to Low)</option>
+                        <option value="rating-asc">Rating (Low to High)</option>
+                        <option value="title-asc">Title (A-Z)</option>
+                        <option value="title-desc">Title (Z-A)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterYear">Filter by Year:</label>
+                    <input 
+                        type="number" 
+                        id="filterYear" 
+                        placeholder="e.g. 2020" 
+                        class="filter-input"
+                        min="1900"
+                        max="2030"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterRating">Min Rating:</label>
+                    <input 
+                        type="number" 
+                        id="filterRating" 
+                        placeholder="e.g. 7.0" 
+                        class="filter-input"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                    >
+                </div>
+
+                <button id="clearFilters" class="clear-btn">
+                    <i class="fas fa-times"></i> Clear Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading movies...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <!-- Info Message -->
+        <div id="infoMessage" class="info-message hidden"></div>
+
+        <!-- Results Count -->
+        <div id="resultsCount" class="results-count hidden"></div>
+
+        <!-- Movies Grid -->
+        <div id="moviesGrid" class="movies-grid"></div>
+
+        <!-- Movie Detail Modal -->
+        <div id="movieModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <div id="movieDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Powered by <a href="https://www.omdbapi.com/" target="_blank">OMDb API</a></p>
+        <p>&copy; 2025 Movie Explorer</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
