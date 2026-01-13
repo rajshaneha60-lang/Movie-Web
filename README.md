@@ -18,9 +18,9 @@ A clean and simple web application for searching and discovering movies using th
 
 ## Technologies
 
-- HTML5
-- CSS3 (Grid & Flexbox)
-- Vanilla JavaScript
+- HTML
+- CSS (Grid & Flexbox)
+- JavaScript
 - OMDb API
 
 ## Project Structure
